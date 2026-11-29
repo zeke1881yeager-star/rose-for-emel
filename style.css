@@ -1,0 +1,97 @@
+/* ==========================================================
+   Emel için gül – stil dosyası
+   Renkler script.js içindeki CONFIG.colors'tan gelir; buradakiler yedektir.
+   ========================================================== */
+:root{
+  --gold:#d9b46c;
+  --paper:#f2dcd6;
+  --ink:#050107;
+  --wine:#2a0a14;
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--paper);
+  font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(120% 90% at 50% 32%,#2a0612 0%,#0c0309 55%,#030003 100%)}
+#fx{position:fixed;inset:0;width:100%;height:100%}
+
+/* ---------- Yazıların kelime kelime belirmesi ---------- */
+.soft{font-style:italic;font-weight:300;line-height:1.4;max-width:21em}
+.w{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(8px);
+  transition:opacity 1.5s ease,filter 1.5s ease,transform 1.5s ease;
+  transition-delay:calc(var(--i)*.28s)}
+.on .w{opacity:1;filter:none;transform:none}
+
+/* ---------- Düğmeler ---------- */
+.btn{font:inherit;font-size:1.2rem;color:var(--gold);cursor:pointer;
+  padding:.9rem 2.2rem;border-radius:999px;border:1px solid rgba(217,180,108,.55);
+  background:rgba(217,180,108,.06);opacity:0;pointer-events:none;
+  transition:opacity 1.6s ease,background .4s,box-shadow .4s}
+.btn.show{opacity:1;pointer-events:auto}
+.btn:hover{background:rgba(217,180,108,.16);box-shadow:0 0 30px rgba(217,180,108,.22)}
+.btn:focus-visible,#musicBtn:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.btn.small{font-size:1rem;padding:.6rem 1.5rem}
+
+/* ---------- Açılış ekranı ---------- */
+.screen{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2.4rem;padding:2rem;text-align:center;transition:opacity 1.8s ease}
+.screen.gone{opacity:0;pointer-events:none}
+#introText{font-size:clamp(1.7rem,5.8vw,2.7rem)}
+
+/* ---------- Gül sahnesi ---------- */
+#stage{position:fixed;inset:0;display:flex;justify-content:center;align-items:flex-start;
+  padding-top:3vh;opacity:0;pointer-events:none;transition:opacity 2.6s ease}
+#stage.show{opacity:1}
+#rose{height:min(74vh,128vw);width:auto;overflow:visible}
+
+/* ---------- Alt yazı alanı (mesaj ve final) ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;
+  align-items:center;gap:1.5rem;text-align:center;
+  padding:5rem 1.5rem calc(2rem + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,rgba(3,0,3,.94) 45%,rgba(3,0,3,0));
+  opacity:0;pointer-events:none;transition:opacity 1.6s ease}
+.dock.show{opacity:1;pointer-events:auto}
+#roseMsg,#finalMsg{font-size:clamp(1.35rem,4.6vw,2rem)}
+#finalName{font-weight:300;font-size:clamp(2.8rem,12vw,5.2rem);letter-spacing:.14em;
+  background:linear-gradient(100deg,var(--gold),#f6d3d3 55%,var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;padding-left:.14em}
+
+/* ---------- Mektup ---------- */
+#letter{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;
+  padding:1.5rem;background:rgba(5,0,3,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+#letter.show{opacity:1;pointer-events:auto}
+.card{position:relative;width:min(100%,520px)}
+.seal{position:absolute;z-index:2;top:-27px;left:50%;margin-left:-27px;width:54px;height:54px;border-radius:50%;
+  display:grid;place-items:center;font-size:1.6rem;color:#f7d9d9;
+  background:radial-gradient(circle at 35% 30%,#e0334f,#7d0c20 70%);
+  box-shadow:0 4px 18px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.12);
+  transition:opacity .9s ease,transform .9s ease}
+.card.open .seal{opacity:0;transform:scale(1.5)}
+.paper{transform-origin:50% 0;transform:scaleY(.04);padding:2.8rem 2rem 2rem;max-height:82vh;overflow:auto;
+  background:linear-gradient(160deg,#2b0a15,#17050c);
+  border:1px solid rgba(217,180,108,.4);border-radius:4px;
+  box-shadow:0 20px 60px rgba(0,0,0,.7),inset 0 0 0 6px rgba(217,180,108,.05);
+  transition:transform 1.8s cubic-bezier(.2,.8,.2,1) .6s}
+.card.open .paper{transform:none}
+.paper>*{opacity:0;transition:opacity 1.4s ease 1.6s}
+.card.open .paper>*{opacity:1}
+.paper .btn{opacity:0}
+.card.open .paper .btn{opacity:1}
+.paper h2{font-weight:500;font-style:italic;font-size:1.7rem;color:var(--gold);text-align:center;margin-bottom:.4rem}
+#letterBody p{margin-top:1rem;font-size:clamp(1.1rem,3.5vw,1.3rem);line-height:1.75}
+.sign{margin-top:1.6rem;text-align:right;font-style:italic;color:var(--gold);font-size:1.25rem}
+.paper .btn{display:block;margin:1.8rem auto 0}
+
+/* ---------- Müzik düğmesi ---------- */
+#musicBtn{position:fixed;z-index:20;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;
+  display:grid;place-items:center;border-radius:50%;cursor:pointer;color:var(--gold);
+  border:1px solid rgba(217,180,108,.4);background:rgba(0,0,0,.35);transition:background .3s}
+#musicBtn:hover{background:rgba(217,180,108,.15)}
+#musicBtn .slash{display:none}
+#musicBtn.off .slash{display:block}
+
+/* ---------- Hareket azaltma tercihi ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
